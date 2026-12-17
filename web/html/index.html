@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cibertools · Tabla periódica de la ciberseguridad</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Cibertools</h1>
+    <p>La tabla periódica de las herramientas de ciberseguridad · CasAsir</p>
+    <button id="btn-nueva">+ Nueva herramienta</button>
+  </header>
+
+  <main>
+    <div id="tabla" class="tabla"></div>
+    <ul id="leyenda" class="leyenda"></ul>
+    <p id="estado" class="estado"></p>
+  </main>
+
+  <!-- Ficha de una herramienta (ver / editar / borrar) y alta de una nueva -->
+  <dialog id="ficha">
+    <form id="formulario" method="dialog">
+      <h2 id="ficha-titulo">Herramienta</h2>
+      <div class="campos">
+        <label>Número <input name="numero" type="number" min="1" required></label>
+        <label>Símbolo <input name="simbolo" maxlength="3" required></label>
+        <label class="ancho">Nombre <input name="nombre" maxlength="60" required></label>
+        <label>Familia <select name="familia" required></select></label>
+        <label>Grupo (1-18) <input name="grupo" type="number" min="1" max="18" required></label>
+        <label>Periodo (1-7) <input name="periodo" type="number" min="1" max="7" required></label>
+        <label>Licencia <input name="licencia" maxlength="40"></label>
+        <label class="ancho">Web <input name="url" type="url" maxlength="200"></label>
+        <label class="ancho">Descripción <textarea name="descripcion" rows="3"></textarea></label>
+      </div>
+      <p id="error" class="error"></p>
+      <div class="botones">
+        <button type="button" id="btn-borrar" class="peligro">Borrar</button>
+        <button type="button" id="btn-cerrar">Cerrar</button>
+        <button type="submit" id="btn-guardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="cibertools.js"></script>
+</body>
+</html>

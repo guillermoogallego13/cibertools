@@ -1,0 +1,32 @@
+:root { --fondo:#0f1724; --panel:#17233a; --texto:#e8eef7; --suave:#8fa3bf; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Arial, Helvetica, sans-serif; background:var(--fondo); color:var(--texto); }
+header { padding:24px 32px 8px; display:flex; align-items:baseline; gap:24px; flex-wrap:wrap; }
+header h1 { margin:0; font-size:2.2rem; letter-spacing:1px; }
+header p { margin:0; color:var(--suave); flex:1; }
+button { font:inherit; border:0; border-radius:6px; padding:8px 14px; cursor:pointer; background:#2f6fd6; color:#fff; }
+button.peligro { background:#b3261e; }
+#btn-cerrar { background:#4a5a75; }
+main { padding:8px 32px 32px; }
+.tabla { display:grid; grid-template-columns:repeat(18, minmax(52px, 1fr)); gap:5px; }
+.celda { aspect-ratio:1; border-radius:6px; padding:4px 6px; cursor:pointer; position:relative;
+         display:flex; flex-direction:column; justify-content:center; align-items:center;
+         color:#0b1220; transition:transform .12s, box-shadow .12s; }
+.celda:hover { transform:scale(1.12); z-index:2; box-shadow:0 6px 18px rgba(0,0,0,.5); }
+.celda .num { position:absolute; top:3px; left:5px; font-size:.65rem; }
+.celda .sim { font-size:1.35rem; font-weight:bold; }
+.celda .nom { font-size:.58rem; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+.vacia { background:transparent; cursor:default; }
+.apagada { opacity:.18; }
+.leyenda { list-style:none; padding:0; margin:20px 0 0; display:flex; flex-wrap:wrap; gap:10px; }
+.leyenda li { padding:5px 10px; border-radius:14px; color:#0b1220; cursor:pointer; font-size:.85rem; }
+.leyenda li.inactiva { opacity:.35; }
+.estado { color:var(--suave); font-size:.85rem; }
+dialog { border:0; border-radius:10px; background:var(--panel); color:var(--texto); width:min(640px, 95vw); padding:22px; }
+dialog::backdrop { background:rgba(0,0,0,.6); }
+.campos { display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; }
+.campos label { display:flex; flex-direction:column; font-size:.8rem; color:var(--suave); gap:4px; }
+.campos .ancho { grid-column:1 / -1; }
+input, select, textarea { font:inherit; padding:7px; border-radius:5px; border:1px solid #33496b; background:#0f1724; color:var(--texto); }
+.botones { display:flex; gap:10px; justify-content:flex-end; margin-top:14px; }
+.error { color:#ff8a80; min-height:1em; }

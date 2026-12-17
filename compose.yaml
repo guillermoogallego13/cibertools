@@ -1,0 +1,74 @@
+# compose.yaml - Stack cibertools (P14, apartado 3)
+# Se despliega desde Portainer (Stacks > Add stack > Repository) clonando este repositorio.
+# Las imágenes están en Docker Hub; la contraseña va en la variable DB_PASSWORD del stack.
+services:
+  cibertools-db:
+    image: guillermoogallego/cibertools-db:1.0
+    container_name: cibertools-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cibertools
+      POSTGRES_USER: cibertools
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - cibertools-data:/var/lib/postgresql
+    networks:
+      - cibertools-interna
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cibertools -d cibertools"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  cibertools-api:
+    image: guillermoogallego/cibertools-api:1.0
+    container_name: cibertools-api
+    restart: unless-stopped
+    environment:
+      DB_HOST: cibertools-db
+      DB_NAME: cibertools
+      DB_USER: cibertools
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      cibertools-db:
+        condition: service_healthy
+    networks:
+      - cibertools-interna
+      - cibertools-front
+
+  cibertools-web:
+    image: guillermoogallego/cibertools-web:1.0
+    container_name: cibertools-web
+    restart: unless-stopped
+    depends_on:
+      - cibertools-api
+    networks:
+      - cibertools-front
+      - proxy
+
+  cibertools-adminer:
+    image: adminer:latest
+    container_name: cibertools-adminer
+    restart: unless-stopped
+    environment:
+      ADMINER_DEFAULT_SERVER: cibertools-db
+    ports:
+      - "127.0.0.1:8085:8080"
+    depends_on:
+      - cibertools-db
+    networks:
+      - cibertools-interna
+      - cibertools-front
+
+volumes:
+  cibertools-data:
+    name: cibertools-data
+
+networks:
+  cibertools-interna:
+    name: cibertools-interna
+    internal: true
+  cibertools-front:
+    name: cibertools-front
+  proxy:
+    external: true
